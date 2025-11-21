@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Dashboard Nutrisi: Manfaat Buah & Sayur</title>
+    <style>
+        /* CSS Bertema Buah-buahan */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec; /* Merah muda lembut seperti stroberi */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background-color: #ff6f61; /* Merah cerah seperti apel/ceri */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            background-color: #f8bbd0; /* Merah muda sedikit gelap */
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-button {
+            background-color: #e91e63; /* Merah muda seperti raspberry */
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .tab-button:hover:not(.active) {
+            background-color: #c2185b; /* Merah muda gelap saat hover */
+            transform: translateY(-2px);
+        }
+
+        .tab-button.active {
+            background-color: #4caf50; /* Hijau segar untuk tab aktif */
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .content-area {
+            padding: 30px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Styling untuk Daftar Item */
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .item-card {
+            border: 2px solid #ffab91;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            background-color: #fff9c4; /* Kuning muda cerah */
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .item-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .item-card img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: contain; 
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background-color: #fff;
+        }
+
+        .item-card h3 {
+            color: #d84315;
+            margin-top: 0;
+            font-size: 1.4em;
+        }
+        
+        /* Modal (Zoom Gambar) CSS */
+        .modal {
+            display: none;
+            position: fixed; 
+            z-index: 1000; 
+            padding-top: 50px; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Responsif untuk layar kecil (Smartphone Mode) */
+        @media (max-width: 600px) {
+            
+            /* Penyesuaian Header agar tidak terlalu besar di HP */
+            .header h1 {
+                font-size: 1.8em; /* Ukuran lebih kecil untuk judul utama */
+            }
+            .header p {
+                font-size: 0.9em; /* Ukuran lebih kecil untuk subjudul */
+            }
+            
+            .tab-container {
+                flex-direction: column;
+                padding: 10px;
+                /* Pusatkan item saat flex-direction: column */
+                align-items: center; 
+            }
+            .tab-button {
+                margin: 5px 0;
+                /* Beri lebar yang baik di ponsel dan batasi lebar maksimal */
+                width: 95%;
+                max-width: 400px; 
+            }
+            .content-area {
+                padding: 15px;
+                margin: 10px auto;
+            }
+            /* Grid diubah menjadi satu kolom penuh untuk tampilan vertikal yang baik */
+            .item-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🍍 Nutrisi Alam: Manfaat Buah & Sayur 🥕</h1>
+        <p>Akses informasi nutrisi cepat untuk gaya hidup sehat Anda.</p>
+    </div>
+
+    <div class="tab-container">
+        <button class="tab-button active" onclick="openTab(event, 'Buah')">🍉 BUAH SEGAR</button>
+        <button class="tab-button" onclick="openTab(event, 'Sayur')">🥬 SAYURAN HIJAU</button>
+    </div>
+
+    <div class="content-area">
+
+        <div id="Buah" class="tab-content active">
+            <h2>Manfaat Kesehatan dari Buah-buahan</h2>
+            <div class="item-grid">
+                
+                <div class="item-card" onclick="zoomImage('buah/PEPAYA.png')">
+                    <img src="buah/PEPAYA.png" alt="Gambar Pepaya">
+                    <h3>Pepaya</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('buah/BUAH NAGA.png')">
+                    <img src="buah/BUAH NAGA.png" alt="Gambar Buah Naga">
+                    <h3>Buah Naga</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('buah/JERUK.png')">
+                    <img src="buah/JERUK.png" alt="Gambar Jeruk"> 
+                    <h3>Jeruk</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('buah/MELON.png')">
+                    <img src="buah/MELON.png" alt="Gambar Melon">
+                    <h3>Melon</h3>
+                    </div>
+                
+                <div class="item-card" onclick="zoomImage('buah/PEAR.png')">
+                    <img src="buah/PEAR.png" alt="Gambar Pear">
+                    <h3>Pear</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('buah/PISANG.png')">
+                    <img src="buah/PISANG.png" alt="Gambar Pisang">
+                    <h3>Pisang</h3>
+                    </div>
+                
+                <div class="item-card" onclick="zoomImage('buah/SEMANGKA.png')">
+                    <img src="buah/SEMANGKA.png" alt="Gambar Semangka">
+                    <h3>Semangka</h3>
+                    </div>
+
+            </div>
+        </div>
+
+        <div id="Sayur" class="tab-content">
+            <h2>Manfaat Kesehatan dari Sayuran</h2>
+            <div class="item-grid">
+
+                <div class="item-card" onclick="zoomImage('sayur/BAWANG MERAH.png')">
+                    <img src="sayur/BAWANG MERAH.png" alt="Gambar Bawang Merah">
+                    <h3>Bawang Merah</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('sayur/BAWANG PUTIH.png')">
+                    <img src="sayur/BAWANG PUTIH.png" alt="Gambar Bawang Putih">
+                    <h3>Bawang Putih</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('sayur/KOL.png')">
+                    <img src="sayur/KOL.png" alt="Gambar Kol">
+                    <h3>Kol</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('sayur/JAMUR ENOKI.png')">
+                    <img src="sayur/JAMUR ENOKI.png" alt="Gambar Jamur Enoki">
+                    <h3>Jamur Enoki</h3>
+                    </div>
+                
+                <div class="item-card" onclick="zoomImage('sayur/JAMUR SHIMEJI.png')">
+                    <img src="sayur/JAMUR SHIMEJI.png" alt="Gambar Jamur Shimeji">
+                    <h3>Jamur Shimeji</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('sayur/KENTANG.png')">
+                    <img src="sayur/KENTANG.png" alt="Gambar Kentang">
+                    <h3>Kentang</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('sayur/PAKCOY.png')">
+                    <img src="sayur/PAKCOY.png" alt="Gambar Pakcoy">
+                    <h3>Pakcoy</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('sayur/TIMUN.png')">
+                    <img src="sayur/TIMUN.png" alt="Gambar Timun">
+                    <h3>Timun</h3>
+                    </div>
+
+                <div class="item-card" onclick="zoomImage('sayur/WORTEL.png')">
+                    <img src="sayur/WORTEL.png" alt="Gambar Wortel">
+                    <h3>Wortel</h3>
+                    </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Mendapatkan elemen modal
+        var modal = document.getElementById("imageModal");
+        var modalImg = document.getElementById("modalImage");
+        var span = document.getElementById("closeModal");
+
+        // Fungsi untuk membuka modal dan menampilkan gambar yang diperbesar
+        function zoomImage(src) {
+            modal.style.display = "block";
+            modalImg.src = src;
+        }
+
+        // Fungsi untuk menutup modal
+        span.onclick = function() { 
+            modal.style.display = "none";
+        }
+        
+        // Menutup modal jika pengguna mengklik di luar gambar
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Fungsi untuk mengontrol perpindahan antar tab (Buah dan Sayur)
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+
+            // 1. Sembunyikan semua konten tab
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+
+            // 2. Hapus class 'active' dari semua tombol
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            // 3. Tampilkan konten tab yang dipilih
+            document.getElementById(tabName).classList.add("active");
+            
+            // 4. Tandai tombol yang diklik sebagai 'active'
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Tampilkan tab "Buah" secara default saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ini memastikan tab Buah aktif dan tombolnya memiliki gaya 'active'
+            const defaultButton = document.querySelector('.tab-button:first-child');
+            if (defaultButton) {
+                 // Hanya klik jika tombol ditemukan, memastikan fungsi openTab dipanggil
+                defaultButton.click(); 
+            }
+        });
+    </script>
+
+</body>
+</html>
